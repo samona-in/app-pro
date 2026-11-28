@@ -83,7 +83,7 @@ function CustomerEditContent() {
           <ArrowLeft className="h-4 w-4" />
         </Button>
         <div>
-          <h1 className="text-3xl font-bold">Edit Customer</h1>
+          <h1 className="text-2xl font-bold sm:text-3xl">Edit Customer</h1>
           <p className="text-gray-500">{customer.profile?.phone}</p>
         </div>
       </div>
@@ -162,7 +162,7 @@ function CustomerEditContent() {
                 </a>
               )}
             </div>
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="space-y-2">
                 <Label htmlFor="latitude">Latitude</Label>
                 <Input

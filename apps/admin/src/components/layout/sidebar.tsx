@@ -2,7 +2,9 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { LogOut } from 'lucide-react';
+import { useState } from 'react';
+import { Suspense } from 'react';
+import { LogOut, Menu } from 'lucide-react';
 import {
   LayoutDashboard,
   Users,
@@ -22,7 +24,7 @@ import {
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useAdmin } from '@/providers/admin-provider';
-import { Suspense } from 'react';
+import { Sheet, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 
 const menuItems = [
   { icon: LayoutDashboard, label: 'Overview', href: '/dashboard' },
@@ -44,7 +46,17 @@ const menuItems = [
   { icon: Settings, label: 'Settings', href: '/dashboard/settings' },
 ];
 
-function SidebarContent() {
+function SidebarFallback() {
+  return (
+    <div className="flex h-full min-h-0 w-full flex-col bg-gray-900 text-white md:w-64">
+      <div className="p-4 sm:p-6">
+        <h1 className="text-xl font-bold">SAMONA Admin</h1>
+      </div>
+    </div>
+  );
+}
+
+function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = usePathname();
   const { adminUser, signOut } = useAdmin();
 
@@ -60,12 +72,12 @@ function SidebarContent() {
       .sort((a, b) => b.href.length - a.href.length)[0]?.href ?? null;
 
   return (
-    <div className="w-64 bg-gray-900 text-white min-h-screen flex flex-col">
-      <div className="p-6">
+    <div className="flex h-full min-h-0 w-full flex-col bg-gray-900 text-white md:w-64">
+      <div className="p-4 sm:p-6">
         <h1 className="text-xl font-bold">SAMONA Admin</h1>
         <p className="mt-1 text-xs text-gray-400 capitalize">{roleLabel}</p>
       </div>
-      <nav className="flex-1 px-3 overflow-y-auto">
+      <nav aria-label="Admin navigation" className="min-h-0 flex-1 overflow-y-auto px-3 pb-2">
         {menuItems.map((item) => {
           const Icon = item.icon;
           const isActive = item.href === activeHref;
@@ -73,20 +85,21 @@ function SidebarContent() {
             <Link
               key={item.href}
               href={item.href}
+              onClick={onNavigate}
               className={cn(
-                'flex items-center gap-3 px-3 py-2 rounded-lg mb-1 transition-colors',
+                'flex items-center gap-3 rounded-lg px-3 py-2.5 mb-1 transition-colors sm:py-2',
                 isActive
                   ? 'bg-[#054DFF] text-white'
                   : 'text-gray-300 hover:bg-gray-800 hover:text-white',
               )}
             >
-              <Icon size={20} />
+              <Icon size={20} className="shrink-0" />
               <span className="text-sm">{item.label}</span>
             </Link>
           );
         })}
       </nav>
-      <div className="border-t border-gray-800 p-3">
+      <div className="shrink-0 border-t border-gray-800 p-3">
         <div className="px-3 pb-3">
           <p className="truncate text-sm text-white">{adminUser?.profile.fullName ?? 'Admin'}</p>
           <p className="truncate text-xs text-gray-400">{adminUser?.profile.phone ?? ''}</p>
@@ -94,9 +107,9 @@ function SidebarContent() {
         <button
           type="button"
           onClick={() => void signOut()}
-          className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-gray-300 transition-colors hover:bg-gray-800 hover:text-white"
+          className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-gray-300 transition-colors hover:bg-gray-800 hover:text-white sm:py-2"
         >
-          <LogOut size={20} />
+          <LogOut size={20} className="shrink-0" />
           <span className="text-sm">Sign out</span>
         </button>
       </div>
@@ -104,18 +117,41 @@ function SidebarContent() {
   );
 }
 
+/** Persistent sidebar for tablet and wider viewports. */
 export function Sidebar() {
   return (
-    <Suspense
-      fallback={
-        <div className="w-64 bg-gray-900 text-white min-h-screen flex flex-col">
-          <div className="p-6">
-            <h1 className="text-xl font-bold">SAMONA Admin</h1>
-          </div>
-        </div>
-      }
-    >
-      <SidebarContent />
-    </Suspense>
+    <aside className="hidden w-64 shrink-0 md:block">
+      <Suspense fallback={<SidebarFallback />}>
+        <SidebarContent />
+      </Suspense>
+    </aside>
+  );
+}
+
+/** Sticky top bar with an off-canvas copy of the same navigation. */
+export function MobileNav() {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <div className="sticky top-0 z-30 flex h-14 shrink-0 items-center gap-2 border-b border-gray-800 bg-gray-900 px-3 text-white md:hidden">
+      <Sheet open={open} onOpenChange={setOpen}>
+        <SheetTrigger
+          aria-label="Open navigation"
+          className="-ml-1 rounded-lg p-2 text-gray-200 transition-colors hover:bg-gray-800 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        >
+          <Menu size={22} />
+        </SheetTrigger>
+        <SheetContent
+          side="left"
+          className="w-[85%] max-w-xs gap-0 border-0 bg-gray-900 p-0 text-white"
+        >
+          <SheetTitle className="sr-only">Admin navigation</SheetTitle>
+          <Suspense fallback={<SidebarFallback />}>
+            <SidebarContent onNavigate={() => setOpen(false)} />
+          </Suspense>
+        </SheetContent>
+      </Sheet>
+      <h1 className="truncate text-base font-semibold">SAMONA Admin</h1>
+    </div>
   );
 }

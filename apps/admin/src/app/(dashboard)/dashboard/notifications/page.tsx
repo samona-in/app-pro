@@ -297,30 +297,35 @@ export default function NotificationsPage() {
     : [form.audience, ...AUDIENCES];
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-3xl font-bold">Marketing Campaigns</h1>
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <div className="min-w-0">
+          <h1 className="text-2xl font-bold sm:text-3xl">Marketing Campaigns</h1>
           <p className="text-gray-500">
             Broadcast campaigns only. To message one person, open their professional or customer
             profile.
           </p>
         </div>
-        <Button onClick={() => setDialogOpen(true)} className="bg-[#054DFF] hover:bg-[#054DFF]/90">
+        <Button
+          onClick={() => setDialogOpen(true)}
+          className="shrink-0 bg-[#054DFF] hover:bg-[#054DFF]/90"
+        >
           <Plus className="mr-2 h-4 w-4" />
           Create Campaign
         </Button>
       </div>
 
       <Tabs value={activeTab} onValueChange={setActiveTab}>
-        <TabsList>
-          <TabsTrigger value="campaigns">Campaigns</TabsTrigger>
-          <TabsTrigger value="automated">Automated Reminders</TabsTrigger>
-          <TabsTrigger value="history">Notification History</TabsTrigger>
-        </TabsList>
+        <div className="max-w-full overflow-x-auto">
+          <TabsList>
+            <TabsTrigger value="campaigns">Campaigns</TabsTrigger>
+            <TabsTrigger value="automated">Automated Reminders</TabsTrigger>
+            <TabsTrigger value="history">Notification History</TabsTrigger>
+          </TabsList>
+        </div>
 
         <TabsContent value="campaigns" className="space-y-4">
-          <div className="bg-white rounded-lg shadow overflow-hidden">
-            <table className="w-full">
+          <div className="overflow-x-auto rounded-lg bg-white shadow">
+            <table className="w-full min-w-[720px]">
               <thead className="bg-gray-50 border-b">
                 <tr>
                   <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
@@ -436,7 +441,7 @@ export default function NotificationsPage() {
                 automations.map((auto) => (
                   <div
                     key={auto.id}
-                    className="border rounded-lg p-4 flex items-center justify-between"
+                    className="flex flex-wrap items-center justify-between gap-3 rounded-lg border p-4"
                   >
                     <div>
                       <p className="font-medium">{auto.name}</p>

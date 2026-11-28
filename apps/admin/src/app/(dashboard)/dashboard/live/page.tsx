@@ -141,7 +141,7 @@ function LiveContent() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="flex items-center gap-2 text-3xl font-bold">
+          <h1 className="flex items-center gap-2 text-2xl font-bold sm:text-3xl">
             Live Operations
             <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-medium text-emerald-800">
               <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-600" />
@@ -199,7 +199,7 @@ function LiveContent() {
         <CardContent className="pt-4">
           <div className="flex flex-wrap items-end gap-3">
             <form
-              className="flex items-end gap-2"
+              className="flex w-full items-end gap-2 sm:w-auto"
               onSubmit={(event) => {
                 event.preventDefault();
                 const data = new FormData(event.currentTarget);
@@ -220,11 +220,11 @@ function LiveContent() {
                     defaultValue={q}
                     maxLength={80}
                     placeholder="Booking id, phone or name"
-                    className="w-64 pl-8"
+                    className="w-full min-w-0 pl-8 sm:w-64"
                   />
                 </div>
               </div>
-              <Button type="submit" variant="outline">
+              <Button type="submit" variant="outline" className="shrink-0">
                 Search
               </Button>
             </form>

@@ -64,15 +64,15 @@ export default function DraftsPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-start justify-between gap-4">
-        <div>
-          <h1 className="text-3xl font-bold">Booking carts</h1>
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <div className="min-w-0">
+          <h1 className="text-2xl font-bold sm:text-3xl">Booking carts</h1>
           <p className="text-gray-500">
             What customers were assembling before they booked or dropped off. Amounts are
             catalogue estimates.
           </p>
         </div>
-        <ShoppingCart className="h-8 w-8 text-gray-300" />
+        <ShoppingCart className="h-8 w-8 shrink-0 text-gray-300" />
       </div>
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">

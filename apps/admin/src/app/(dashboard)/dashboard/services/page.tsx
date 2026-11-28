@@ -396,10 +396,10 @@ export default function ServicesPage() {
     return (
       <div
         role="alert"
-        className="flex items-center justify-between gap-4 rounded-lg border border-destructive/30 p-4 text-sm"
+        className="flex flex-wrap items-center justify-between gap-4 rounded-lg border border-destructive/30 p-4 text-sm"
       >
         <span>{errorMessage(servicesQuery.error, 'Could not load services and work groups.')}</span>
-        <Button variant="outline" onClick={() => void servicesQuery.refetch()}>
+        <Button variant="outline" className="shrink-0" onClick={() => void servicesQuery.refetch()}>
           Retry
         </Button>
       </div>
@@ -410,7 +410,7 @@ export default function ServicesPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold">Services & Works</h1>
+          <h1 className="text-2xl font-bold sm:text-3xl">Services & Works</h1>
           <p className="mt-1 text-sm text-muted-foreground">
             Organize customer work types into service groups.
           </p>

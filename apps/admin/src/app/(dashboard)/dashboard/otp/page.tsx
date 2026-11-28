@@ -91,7 +91,7 @@ function OtpContent() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold">OTP Delivery</h1>
+          <h1 className="text-2xl font-bold sm:text-3xl">OTP Delivery</h1>
           <p className="text-gray-500">Code requests and Twilio delivery outcomes for both apps.</p>
         </div>
         <div className="flex items-center gap-2 text-sm text-gray-600">
@@ -117,7 +117,7 @@ function OtpContent() {
         <CardContent className="pt-4">
           <div className="flex flex-wrap items-end gap-3">
             <form
-              className="flex items-end gap-2"
+              className="flex w-full items-end gap-2 sm:w-auto"
               onSubmit={(event) => {
                 event.preventDefault();
                 const data = new FormData(event.currentTarget);
@@ -138,7 +138,7 @@ function OtpContent() {
                     defaultValue={device}
                     maxLength={64}
                     placeholder="iQOO, Vivo, Samsung…"
-                    className="w-52 pl-8"
+                    className="w-full min-w-0 pl-8 sm:w-52"
                   />
                 </div>
               </div>
@@ -154,10 +154,10 @@ function OtpContent() {
                   inputMode="numeric"
                   maxLength={2}
                   placeholder="42"
-                  className="w-20"
+                  className="w-20 shrink-0"
                 />
               </div>
-              <Button type="submit" variant="outline">
+              <Button type="submit" variant="outline" className="shrink-0">
                 Search
               </Button>
             </form>
@@ -210,7 +210,7 @@ function OtpContent() {
                 value={from}
                 max={to || undefined}
                 onChange={(event) => setParam('from', event.target.value)}
-                className="w-40"
+                className="w-36 sm:w-40"
               />
             </div>
 
@@ -224,7 +224,7 @@ function OtpContent() {
                 value={to}
                 min={from || undefined}
                 onChange={(event) => setParam('to', event.target.value)}
-                className="w-40"
+                className="w-36 sm:w-40"
               />
             </div>
 
