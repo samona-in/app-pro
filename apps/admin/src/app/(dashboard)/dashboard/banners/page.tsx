@@ -170,12 +170,12 @@ export default function BannersPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-3xl font-bold">Banners</h1>
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <div className="min-w-0">
+          <h1 className="text-2xl font-bold sm:text-3xl">Banners</h1>
           <p className="text-gray-500">Manage customer app home screen banners</p>
         </div>
-        <Button onClick={openAdd}>
+        <Button onClick={openAdd} className="shrink-0">
           <Plus className="mr-2 h-4 w-4" />
           Add Banner
         </Button>
@@ -187,7 +187,7 @@ export default function BannersPage() {
             <DialogTitle>{editingBanner ? 'Edit Banner' : 'Add Banner'}</DialogTitle>
           </DialogHeader>
           <form onSubmit={handleSubmit} className="space-y-4">
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="space-y-2">
                 <Label htmlFor="key">Key (unique)</Label>
                 <Input
@@ -242,7 +242,7 @@ export default function BannersPage() {
                     required
                   />
                 </div>
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div className="space-y-2">
                     <Label htmlFor="ctaLabel">CTA Label</Label>
                     <Input
@@ -323,8 +323,8 @@ export default function BannersPage() {
         </DialogContent>
       </Dialog>
 
-      <div className="bg-white rounded-lg shadow overflow-hidden">
-        <table className="w-full">
+      <div className="overflow-x-auto rounded-lg bg-white shadow">
+        <table className="w-full min-w-[900px]">
           <thead className="bg-gray-50 border-b">
             <tr>
               <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">

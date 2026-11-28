@@ -150,7 +150,7 @@ function ProfessionalEditContent() {
           <ArrowLeft className="h-4 w-4" />
         </Button>
         <div>
-          <h1 className="text-3xl font-bold">Edit Professional</h1>
+          <h1 className="text-2xl font-bold sm:text-3xl">Edit Professional</h1>
           <p className="text-gray-500">{professional.profile?.phone}</p>
         </div>
       </div>
@@ -287,7 +287,7 @@ function ProfessionalEditContent() {
                   </a>
                 )}
               </div>
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div className="space-y-2">
                   <Label htmlFor="latitude">Latitude</Label>
                   <Input

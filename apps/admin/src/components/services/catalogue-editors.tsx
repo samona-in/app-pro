@@ -330,7 +330,7 @@ export function WorkEditorDialog({
                   Shown to customers, e.g. “2 hinges”.
                 </p>
               </div>
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div className="space-y-2">
                   <Label htmlFor="work-min-quantity">Minimum quantity</Label>
                   <Input
@@ -362,7 +362,7 @@ export function WorkEditorDialog({
           ) : null}
           {form.pricingModel === 'PER_HOUR' ? (
             <>
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div className="space-y-2">
                   <Label htmlFor="work-min-duration">Minimum hours</Label>
                   <Input
