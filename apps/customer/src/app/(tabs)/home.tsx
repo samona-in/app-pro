@@ -7,7 +7,6 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { PopularSkill, ServiceOption } from '@samona/types';
 import { ErrorState, LoadingState } from '@/components/feedback';
 import {
-  BrandBanner,
   CartButton,
   HOME_BANNERS,
   HomeBannerCarousel,
@@ -200,9 +199,8 @@ export default function Home() {
           onSeeAll={() => router.navigate('/search')}
         />
 
-        {/* Closing brand image and follow link, last before tab-bar clearance. */}
-        <BrandBanner className="mt-6" />
-        <InstagramLink className="mt-1" />
+        {/* Follow link, last before tab-bar clearance. */}
+        <InstagramLink className="mt-6" />
 
         {/* Keep the last rail scrollable clear of the floating tab pill. */}
         <View style={{ height: insets.bottom + FLOATING_TAB_BAR_CLEARANCE }} />
