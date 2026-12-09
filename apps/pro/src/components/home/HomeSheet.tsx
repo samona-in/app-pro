@@ -11,7 +11,6 @@ import Animated, {
   withSpring,
 } from 'react-native-reanimated';
 import { Text } from '@/components/ui';
-import { BrandBanner } from '@/components/home/BrandBanner';
 import { CompleteProfileCard } from '@/components/home/CompleteProfileCard';
 import { InstagramLink } from '@/components/home/InstagramLink';
 import { ServicesVerificationCard } from '@/components/services/ServicesVerificationCard';
@@ -274,9 +273,7 @@ export const HomeSheet = memo(function HomeSheet() {
                 </View>
               )}
 
-              {/* Closing brand artwork, in place of the old made-in text. */}
-              <BrandBanner className="mt-6" />
-              <InstagramLink className="mt-1" />
+              <InstagramLink className="mt-6" />
             </ScrollView>
           </View>
         </GestureDetector>
